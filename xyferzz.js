@@ -360,4 +360,38 @@ function resetTampilan() {
     top: 0,
     behavior: 'smooth'
   });
+
+  // ======================================
+// THEME TOGGLE LIGHT / DARK
+// ======================================
+
+const themeToggle = document.getElementById('theme-toggle');
+
+function setTheme(theme) {
+  const dark = theme === 'dark';
+
+  document.body.classList.toggle('dark-theme', dark);
+
+  themeToggle.textContent = dark ? '☀' : '☾';
+
+  themeToggle.title = dark
+    ? 'Ganti ke tema terang'
+    : 'Ganti ke tema gelap';
+
+  localStorage.setItem('nekobox-theme', theme);
+}
+
+// Ambil tema yang tersimpan
+const savedTheme = localStorage.getItem('nekobox-theme') || 'light';
+
+setTheme(savedTheme);
+
+// Klik tombol bulan
+themeToggle.addEventListener('click', () => {
+  const currentTheme = document.body.classList.contains('dark-theme')
+    ? 'dark'
+    : 'light';
+
+  setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+});
 }
