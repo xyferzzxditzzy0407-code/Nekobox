@@ -361,3 +361,30 @@ function resetTampilan() {
     behavior: 'smooth'
   });
 }
+
+// === THEME TOGGLE (DARK / LIGHT MODE) ===
+const themeIcon = document.querySelector('.theme-icon');
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+function setTheme(mode) {
+  if (mode === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    if (themeIcon) themeIcon.textContent = '☀';
+    if (metaTheme) metaTheme.setAttribute('content', '#09070b');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    if (themeIcon) themeIcon.textContent = '☾';
+    if (metaTheme) metaTheme.setAttribute('content', '#f7f4ff');
+  }
+}
+
+setTheme(localStorage.getItem('nekobox-theme') || 'light');
+
+if (themeIcon) {
+  themeIcon.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('nekobox-theme', next);
+  });
+}
