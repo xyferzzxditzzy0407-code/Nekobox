@@ -752,3 +752,64 @@ body.dark-theme .result-box {
 .theme-icon:hover {
   transform: rotate(15deg);
 }
+
+/* FIX MOBILE LAYOUT NEKOBOX */
+@media (max-width: 520px) {
+
+  .container {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 14px;
+    overflow: hidden;
+  }
+
+  .site-header {
+    display: grid;
+    grid-template-columns: 45px 1fr 40px;
+    width: 100%;
+  }
+
+  .drop-zone {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+  }
+
+  .drop-content {
+    width: 100%;
+    min-height: 280px;
+  }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    width: 100%;
+    gap: 14px;
+  }
+
+  .info-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .file-info,
+  .loading,
+  .result-box,
+  .site-footer {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .site-footer {
+    display: block;
+    text-align: center;
+  }
+
+  .format-note {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
