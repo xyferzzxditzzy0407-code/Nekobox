@@ -672,3 +672,72 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* === DARK & LIGHT THEME OVERRIDE === */
+.theme-icon {
+  cursor: pointer;
+  color: #7042b2 !important;
+  transition: transform 0.2s ease, background 0.25s ease;
+}
+
+.theme-icon:hover {
+  transform: scale(1.08);
+}
+
+/* Fix warna komponen bawaan yang ketulis #2d2340fff */
+.container,
+.info-card {
+  background: #ffffff;
+}
+
+.btn-primary,
+.btn-copy,
+.btn-secondary,
+.success-check {
+  color: #ffffff;
+}
+
+/* MODE GELAP (DARK THEME) */
+[data-theme="dark"] body {
+  color: #f3effb;
+  background: radial-gradient(ellipse at 50% 0%, rgba(166, 130, 225, .18), transparent 45%), #09070b;
+}
+
+[data-theme="dark"] .container {
+  background: linear-gradient(145deg, #131019, #191423 48%);
+  border-color: rgba(167, 123, 229, .26);
+}
+
+[data-theme="dark"] .theme-icon {
+  background: #1e1829;
+  color: #c5a5f2 !important;
+}
+
+[data-theme="dark"] .drop-zone {
+  background: linear-gradient(145deg, rgba(147, 96, 213, .14), rgba(24, 19, 34, .95));
+}
+
+[data-theme="dark"] .drop-zone:hover,
+[data-theme="dark"] .drop-zone.dragover {
+  background: #211a2e;
+}
+
+[data-theme="dark"] .info-card {
+  background: #131019;
+}
+
+[data-theme="dark"] .info-heading h3,
+[data-theme="dark"] .footer-promise {
+  color: #f3effb;
+}
+
+[data-theme="dark"] .file-info,
+[data-theme="dark"] .input-wrapper input,
+[data-theme="dark"] .preview-container {
+  background: #1e1829;
+  color: #e4dcf2;
+}
+
+[data-theme="dark"] #file-name {
+  color: #e4dcf2;
+}
